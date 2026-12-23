@@ -1,117 +1,207 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renzo Ciot – Ingegnere e Imprenditore</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
-      background: #f9f9f9;
-      color: #333;
-    }
-    header {
-      background-color: #171269;
-      color: white;
-      padding: 20px 20px;
-      text-align: center;
-    }
-    header img {
-      width: 160px;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      margin-bottom: 0px;
-    }
-    header h1 {
-      margin-bottom: 10px;
-    }
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-      background-color: #fff;
-    }
-    section {
-      margin-bottom: 40px;
-    }
-    h2 {
-      color: #1a1a1a;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 5px;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    footer {
-      text-align: center;
-      font-size: 0.9em;
-      color: #666;
-      padding: 20px;
-    }
-    .contact a {
-      color: #1a73e8;
-      text-decoration: none;
-    }
-    .contact a:hover {
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renzo Ciot, ingegnere e dirigente informatico</title>
+<meta name="description" content="Renzo Ciot, ingegnere e dirigente d'azienda. Da oltre trent'anni lavora nell'informatica. Pordenone.">
+<link rel="canonical" href="https://www.renzociot.it/">
+<meta property="og:title" content="Renzo Ciot, ingegnere e dirigente informatico">
+<meta property="og:description" content="Ingegnere e dirigente d'azienda, da oltre trent'anni nell'informatica.">
+<meta property="og:image" content="https://www.renzociot.it/renzo-ciot.jpg">
+<meta property="og:url" content="https://www.renzociot.it/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3B6B'/%3E%3Cpath d='M14 6c-4 0-4 2-4 5s0 4-3 5c3 1 3 2 3 5s0 5 4 5M18 6c4 0 4 2 4 5s0 4 3 5c-3 1-3 2-3 5s0 5-4 5' fill='none' stroke='%23C4DC2B' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root {
+  /* colori presi dalla foto: giacca e caratteri sulla parete */
+  --jacket: #1f3b6b;
+  --ink: #17233a;
+  --soft: #4d5a70;
+  --green: #5cc52f;
+  --lime: #c4dc2b;
+  --teal: #2fbf9b;
+  --ochre: #b7994f;
+  --slate: #8593a6;
+  --line: #d9dfe7;
+  --head: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", Roboto, "Helvetica Neue", sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: #fff; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--jacket); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--pad); }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.25rem; border-radius: 6px; background: var(--jacket); color: #fff; font-weight: 600; text-decoration: none; }
+.link { display: inline-flex; align-items: center; min-height: 44px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+
+/* Apertura */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero .wrap { position: relative; display: grid; grid-template: "name name" auto "text photo" 1fr / minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(3.5rem, 9vw, 8rem); padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.hero h1 { grid-area: name; font-size: clamp(3rem, 6vw, 4.75rem); line-height: 1.1; letter-spacing: -.02em; color: var(--jacket); }
+.intro { grid-area: text; position: relative; z-index: 2; padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); }
+.intro h2 { font-size: 1.5rem; }
+.intro p { max-width: 40rem; margin-block: .75rem; }
+.portrait { grid-area: photo; position: relative; align-self: start; justify-self: center; width: min(100%, 18rem); margin-block: 1.5rem 2rem; }
+.portrait img { position: relative; z-index: 1; width: 100%; clip-path: inset(0 2px); mix-blend-mode: multiply;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 14%, #000 84%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-composite: intersect; }
+.wall { position: absolute; inset: 0; font-size: .6rem; pointer-events: none; font-family: var(--head); font-weight: 600; line-height: 1; user-select: none; }
+.wall span { position: absolute; animation: settle .5s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--n) * 35ms); }
+@keyframes settle { from { opacity: 0; transform: translateY(-1.5rem); } }
+
+/* Professione */
+.work { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.work .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 6rem); }
+.work .text p { max-width: 38rem; margin-top: 1.25rem; }
+.work h2 + ul { margin-top: 1.25rem; }
+.work ul { list-style: none; padding: 0; }
+.work li { padding-block: .85rem; border-top: 1px solid var(--line); }
+.work li:last-child { border-bottom: 1px solid var(--line); }
+
+/* App */
+.apps { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+.lead { max-width: 38rem; margin-top: .75rem; color: var(--soft); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.app { border-radius: 6px; overflow: hidden; }
+.shot { overflow: hidden; }
+.shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.app .body { padding: 1.5rem; }
+.app h3 { font-size: 1.5rem; }
+.app p, .app .actions { margin-top: .75rem; }
+.bike { background: #ffd600; color: #14140f; }
+.bike img { object-position: 50% 30%; transform: scale(1.03); }
+.bike a { color: #14140f; }
+.midi { background: #0e1014; color: #eceff4; }
+.midi .status { font-weight: 600; color: #7fb2ff; }
+
+/* Contatti */
+.contact { background: var(--jacket); color: #fff; }
+.contact .wrap { padding-block: clamp(3rem, 7vw, 5rem); }
+.contact p { max-width: 34rem; margin: .75rem 0 1.75rem; }
+.contact a { color: #fff; }
+.contact .button { background: var(--lime); color: var(--ink); overflow-wrap: anywhere; }
+footer { font-size: .875rem; color: var(--soft); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 1rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+footer a { color: var(--soft); }
+
+@media (max-width: 1279.98px) { .wall .wide { display: none; } }
+@media (max-width: 767.98px) {
+  .hero .wrap { grid-template: "name" "photo" "text" / minmax(0, 1fr); }
+  .portrait { width: 13rem; margin-block: 2rem 0; }
+  .intro { border-top: 1px solid var(--line); padding-top: 2rem; }
+  .work .wrap, .pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wall span { animation: none; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <img src="photo4.png" alt="Foto di Renzo Ciot" />
+
+<header class="hero">
+  <div class="wrap">
     <h1>Renzo Ciot</h1>
-    <p><strong>Ingegnere | Imprenditore | Dirigente d’Azienda Informatica</strong></p>
-  </header>
-
-  <main>
-    <section>
+    <div class="intro">
       <h2>Chi sono</h2>
-      <p>Mi chiamo <strong>Renzo Ciot</strong> e sono un ingegnere laureato all’Università di Padova. Da oltre vent’anni opero nel settore dell’<strong>Information Technology</strong>, con un percorso professionale che mi ha portato a ricoprire ruoli di crescente responsabilità fino a diventare <strong>dirigente d’azienda</strong> e <strong>imprenditore</strong>.</p>
-      <p>Nel mio lavoro coniugo <strong>competenza tecnica</strong>, <strong>visione strategica</strong> e <strong>leadership operativa</strong>, guidando progetti complessi e team multidisciplinari, con l’obiettivo costante di innovare, semplificare e creare valore.</p>
-    </section>
+      <p>Mi chiamo Renzo Ciot e sono un ingegnere laureato all’Università di Padova. Da oltre trent’anni opero nel settore dell’Information Technology, con un percorso professionale che mi ha portato a ricoprire ruoli di crescente responsabilità fino a diventare dirigente d’azienda e, in passato, anche imprenditore.</p>
+      <p>Nel mio lavoro coniugo competenza tecnica, visione strategica e leadership operativa, guidando progetti complessi e team multidisciplinari, con l’obiettivo costante di innovare, semplificare e creare valore.</p>
+      <a class="link" href="https://www.linkedin.com/in/renzociot">Profilo LinkedIn</a>
+    </div>
+    <div class="portrait">
+      <!-- La parete della foto continua nella pagina -->
+      <div class="wall" aria-hidden="true">
+        <span style="--n:0;left:-16%;top:4%;font-size:7em;color:var(--teal)">{</span>
+        <span style="--n:1;left:12%;top:-9%;font-size:5em;color:var(--lime)">;</span>
+        <span style="--n:2;left:86%;top:-6%;font-size:7em;color:var(--green)">&amp;</span>
+        <span style="--n:3;left:-10%;top:34%;font-size:5.5em;color:var(--ochre)">=</span>
+        <span style="--n:4;left:99%;top:26%;font-size:8em;color:var(--slate)">}</span>
+        <span style="--n:5;left:-14%;top:60%;font-size:6.5em;color:var(--green)">#</span>
+        <span style="--n:6;left:98%;top:62%;font-size:6em;color:var(--teal)">+</span>
+        <span class="wide" style="--n:7;left:112%;top:6%;font-size:5em;color:var(--ochre)">/</span>
+        <span class="wide" style="--n:8;left:111%;top:80%;font-size:6em;color:var(--green)">*</span>
+      </div>
+      <img src="renzo-ciot.jpg" width="527" height="647" alt="Ritratto di Renzo Ciot davanti a una parete decorata con caratteri di codice">
+    </div>
+  </div>
+</header>
 
-    <section>
-      <h2>Competenze chiave</h2>
-      <ul>
-        <li>Ingegneria del software e architetture IT complesse</li>
-        <li>Digital transformation per aziende e pubbliche amministrazioni</li>
-        <li>Gestione aziendale e sviluppo strategico</li>
-        <li>Leadership di team tecnici e organizzativi</li>
-        <li>Innovazione e start-up nel settore tech</li>
-      </ul>
-    </section>
+<main>
+  <section class="work" aria-labelledby="t-comp">
+    <div class="wrap">
+      <div>
+        <h2 id="t-comp">Competenze chiave</h2>
+        <ul>
+          <li>Ingegneria del software e architetture IT complesse</li>
+          <li>Digital transformation per aziende e pubbliche amministrazioni</li>
+          <li>Gestione aziendale e sviluppo strategico</li>
+          <li>Leadership di team tecnici e organizzativi</li>
+          <li>Innovazione e start-up nel settore tech</li>
+        </ul>
+      </div>
+      <div class="text">
+        <h2>La mia visione</h2>
+        <p>Credo nell’integrazione tra tecnologia e persone, nella cultura dell’innovazione sostenibile e nel valore della formazione continua. Ogni progetto è per me un’opportunità per costruire soluzioni che durano, generano efficienza e accompagnano la crescita del business.</p>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>La mia visione</h2>
-      <p>Credo nell’<strong>integrazione tra tecnologia e persone</strong>, nella <strong>cultura dell’innovazione sostenibile</strong> e nel valore della <strong>formazione continua</strong>. Ogni progetto è per me un’opportunità per costruire soluzioni che durano, generano efficienza e accompagnano la crescita del business.</p>
-    </section>
+  <section class="apps" id="app" aria-labelledby="t-app">
+    <div class="wrap">
+      <h2 id="t-app">Le app che faccio per hobby</h2>
+      <p class="lead">Ho creato queste app nel tempo libero, per passione e senza fini commerciali. Sono disponibili per dispositivi Android.</p>
+      <div class="pair">
+        <article class="app bike">
+          <div class="shot"><img src="bike-connect.jpg" width="500" height="500" loading="lazy" alt="Bike Connect su un telefono montato sul manubrio: mappa, altimetria, tempo, velocità e battito"></div>
+          <div class="body">
+            <h3>Bike Connect</h3>
+            <p>Mentre pedali, il telefono sul manubrio mostra i dati del tuo orologio Garmin: velocità, tempo, battito, pendenza e la mappa del percorso. Serve anche l’app Garmin Connect.</p>
+            <div class="actions">
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.rebuild.bikeconnect">Scarica da Google Play</a>
+              <a class="link" href="courses.html">Importa un percorso Garmin</a>
+            </div>
+          </div>
+        </article>
+        <article class="app midi">
+          <div class="shot"><img src="midi-manager.jpg" width="1280" height="720" loading="lazy" alt="Midi Manager: note colorate che cadono su una tastiera di pianoforte, con l’elenco degli strumenti"></div>
+          <div class="body">
+            <h3>Midi Manager</h3>
+            <p>Apri un file MIDI e guardi la musica mentre suona, sulla tastiera o sullo spartito. Per studiare un brano puoi rallentarlo, ripetere un passaggio o silenziare uno strumento.</p>
+            <p class="status">In arrivo su Google Play</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>In breve</h2>
-      <ul>
-        <li>🎓 Laurea in Ingegneria – Università di Padova</li>
-        <li>💼 Esperienza pluridecennale in ambito IT</li>
-        <li>🚀 Fondatore e dirigente di aziende nel settore tecnologico</li>
-        <li>🌍 Attivo in progetti nazionali e internazionali</li>
-      </ul>
-    </section>
+  <section class="contact" aria-labelledby="t-contatti">
+    <div class="wrap">
+      <h2 id="t-contatti">Contatti</h2>
+      <p>Hai una domanda sulle app, o qualcosa non funziona? Scrivimi.</p>
+      <div class="actions">
+        <a class="button" href="mailto:renzo.ciot@gmail.com">renzo.ciot@gmail.com</a>
+        <a class="link" href="https://www.linkedin.com/in/renzociot">Profilo LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <section class="contact">
-      <h2>Contatti</h2>
-      <p>📧 <a href="mailto:renzo.ciot@gmail.com">renzo.ciot@gmail.com</a></p>
-      <p>🔗 <a href="https://www.linkedin.com/in/renzociot" target="_blank">LinkedIn</a></p>
-      <p>📍 Pordenone</p>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2025 Renzo Ciot – Tutti i diritti riservati.
-  </footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Renzo Ciot, Pordenone</span>
+    <nav aria-label="Informative sulla privacy">
+      <a class="link" href="privacy.html">Privacy di Bike Connect</a>
+      <a class="link" href="privacyMidiManager.html">Privacy di Midi Manager</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
